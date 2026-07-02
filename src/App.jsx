@@ -173,6 +173,11 @@ export default function App() {
   const [servingsPerDay, setServingsPerDay] = useLocalStorage("servingsPerDay", "3");
   const [result, setResult] = useState(null);
 
+  // Travel packing state
+  const [travelStart, setTravelStart] = useLocalStorage("travelStart", "");
+  const [travelEnd, setTravelEnd] = useLocalStorage("travelEnd", "");
+  const [travelMode, setTravelMode] = useLocalStorage("travelMode", "mix");
+
   // Calculate weeks from birth date
   const calculateAgeWeeks = (dateString) => {
     if (!dateString) return null;
@@ -300,6 +305,134 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <div className="mt-6 pt-4 border-t border-gray-200">
+        <h2 className="text-lg font-bold mb-1">✈️ Travel Packing</h2>
+        <p className="text-xs text-gray-500 mb-3">
+          Figure out how much food to bring for a trip. Dates are inclusive.
+        </p>
+
+        <div className="flex gap-4">
+          <div className="flex-1">
+            <label htmlFor="travelStart" className="block text-sm font-medium text-gray-700 mb-1">
+              Start date
+            </label>
+            <input
+              id="travelStart"
+              type="date"
+              value={travelStart}
+              onChange={(e) => setTravelStart(e.target.value)}
+              max={travelEnd || undefined}
+              className="border p-2 w-full rounded"
+            />
+          </div>
+          <div className="flex-1">
+            <label htmlFor="travelEnd" className="block text-sm font-medium text-gray-700 mb-1">
+              End date
+            </label>
+            <input
+              id="travelEnd"
+              type="date"
+              value={travelEnd}
+              onChange={(e) => setTravelEnd(e.target.value)}
+              min={travelStart || undefined}
+              className="border p-2 w-full rounded"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            What to pack
+          </label>
+          <div className="flex gap-4">
+            <label className="flex items-center">
+              <input
+                type="radio"
+                name="travelMode"
+                value="kibble"
+                checked={travelMode === "kibble"}
+                onChange={(e) => setTravelMode(e.target.value)}
+                className="mr-2"
+              />
+              <span>Kibble only</span>
+            </label>
+            <label className="flex items-center">
+              <input
+                type="radio"
+                name="travelMode"
+                value="mix"
+                checked={travelMode === "mix"}
+                onChange={(e) => setTravelMode(e.target.value)}
+                className="mr-2"
+              />
+              <span>Mix (50/50)</span>
+            </label>
+          </div>
+        </div>
+
+        {(() => {
+          if (!result) {
+            return (
+              <p className="mt-4 text-sm text-gray-500">
+                Enter your dog's weight and birth date above to calculate travel amounts.
+              </p>
+            );
+          }
+          if (!travelStart || !travelEnd) return null;
+
+          const start = dayjs(travelStart);
+          const end = dayjs(travelEnd);
+          if (!start.isValid() || !end.isValid()) return null;
+          if (end.isBefore(start)) {
+            return (
+              <p className="mt-4 text-sm text-red-600">
+                End date must be on or after the start date.
+              </p>
+            );
+          }
+
+          // Inclusive day count
+          const days = end.diff(start, "day") + 1;
+
+          // Kibble only: full kibble diet each day.
+          // Mix (50/50): half raw + half kibble each day.
+          const kibbleTotal =
+            travelMode === "kibble"
+              ? result.kibble * days
+              : (result.kibble / 2) * days;
+          const rawTotal = travelMode === "kibble" ? 0 : (result.raw / 2) * days;
+          const grandTotal = kibbleTotal + rawTotal;
+
+          return (
+            <div className="mt-4 pt-4 border-t border-gray-200 space-y-1">
+              <p className="text-sm font-medium text-gray-700 mb-2">
+                Pack for {days} {days === 1 ? "day" : "days"}:
+              </p>
+              {rawTotal > 0 && (
+                <p>
+                  Raw food: <strong>{rawTotal.toFixed(0)} g</strong>{" "}
+                  <span className="text-gray-500 text-sm">
+                    ({(rawTotal / 1000).toFixed(2)} kg)
+                  </span>
+                </p>
+              )}
+              <p>
+                Kibble: <strong>{kibbleTotal.toFixed(0)} g</strong>{" "}
+                <span className="text-gray-500 text-sm">
+                  ({(kibbleTotal / 1000).toFixed(2)} kg / {(kibbleTotal / CUP_TO_GRAMS).toFixed(1)} cups)
+                </span>
+              </p>
+              <p className="pt-1">
+                Total to bring: <strong>{grandTotal.toFixed(0)} g</strong>{" "}
+                <span className="text-gray-500 text-sm">
+                  ({(grandTotal / 1000).toFixed(2)} kg)
+                </span>
+              </p>
+            </div>
+          );
+        })()}
+      </div>
       </div>
     </div>
   );
