@@ -10,6 +10,7 @@ A React-based web application that helps pet owners calculate the appropriate da
 - **Dual Food Types**: Supports both raw food and kibble calculations
 - **Age-Appropriate**: Adjusts portions based on puppy vs. adult dog requirements
 - **Mixed Feeding**: Provides 50/50 raw food and kibble portions for hybrid diets
+- **Travel Packing**: Enter inclusive start and end dates for a trip to calculate the total raw and kibble to bring — pack kibble only or a 50/50 mix
 - **Persistent Storage**: Remembers your dog's information using localStorage
 - **Beautiful UI**: Modern design with animated background featuring Poppy faces
 - **Responsive**: Works seamlessly on desktop and mobile devices
