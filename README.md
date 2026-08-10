@@ -1,166 +1,116 @@
-# 🐕 Dog Food Calculator
+# Dog Food Calculator
 
-A React-based web application that helps pet owners calculate the appropriate daily food portions for their dogs based on weight and age. The calculator provides recommendations for both raw food and kibble, with options for mixed feeding.
+A React Native app for calculating daily dog-food portions and packing totals for trips. The same application code runs in a web browser through React Native for Web and as a native macOS app through React Native macOS.
 
-![Dog Food Calculator](https://img.shields.io/badge/React-18.2.0-blue) ![Vite](https://img.shields.io/badge/Vite-6.3.5-green) ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-orange)
+The deployed web app is available at [dogfood.jonniesweb.workers.dev](https://dogfood.jonniesweb.workers.dev).
 
-## ✨ Features
+## Features
 
-- **Smart Calculations**: Calculates food portions based on scientific feeding guidelines
-- **Dual Food Types**: Supports both raw food and kibble calculations
-- **Age-Appropriate**: Adjusts portions based on puppy vs. adult dog requirements
-- **Mixed Feeding**: Provides 50/50 raw food and kibble portions for hybrid diets
-- **Travel Packing**: Enter inclusive start and end dates for a trip to calculate the total raw and kibble to bring — pack kibble only or a 50/50 mix
-- **Persistent Storage**: Remembers your dog's information using localStorage
-- **Beautiful UI**: Modern design with animated background featuring Poppy faces
-- **Responsive**: Works seamlessly on desktop and mobile devices
+- Raw-food and kibble portion calculations based on weight and birth date
+- Two- or three-serving daily plans
+- 50/50 mixed-feeding portions
+- Inclusive travel-date calculations for kibble-only or mixed feeding
+- Persistent dog and trip details on both platforms
+- Responsive React Native UI with accessible inputs and selection controls
 
-## 🚀 Live Demo
+## Platforms
 
-The app is deployed on Cloudflare Pages. Visit the live version at https://dogfood.jonniesweb.workers.dev.
+| Target | Runtime | Entry point |
+| --- | --- | --- |
+| Web | React Native for Web + Vite | `index.web.jsx` |
+| macOS | React Native macOS + Metro | `index.js` |
 
-## 🛠️ Tech Stack
+The shared UI and calculator logic live under `src/`. Only browser-native date fields and storage adapters use platform-specific files.
 
-- **Frontend**: React 18 with hooks
-- **Styling**: Tailwind CSS with PostCSS
-- **Build Tool**: Vite
-- **Deployment**: Cloudflare Pages with Wrangler
-- **Language**: JavaScript (ES6+)
+## Requirements
 
-## 📦 Installation
+- Node.js 20.19.4 or newer
+- npm
+- For macOS builds: macOS 14 or newer, full Xcode, Ruby/Bundler, and CocoaPods
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/jonniesweb/dogfood.git
-   cd dogfood
-   ```
+## Install
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:5173` to see the app running.
-
-## 🏗️ Build and Deploy
-
-### Local Build
 ```bash
-npm run build
+npm install
 ```
 
-### Preview Production Build
+## Run on the web
+
 ```bash
+npm run web
+```
+
+Open the Vite URL shown in the terminal. To create and preview a production build:
+
+```bash
+npm run build
 npm run preview
 ```
 
-### Deploy to Cloudflare Pages
+Deploy the static web build with Wrangler:
+
 ```bash
 npm run deploy
 ```
 
-This command builds the project and deploys it using Wrangler to Cloudflare Pages.
+## Run on macOS
 
-## 📊 How It Works
+Install the Ruby and native dependencies once:
 
-### Feeding Guidelines
-
-The calculator uses two different feeding tables:
-
-1. **Raw Food Table**: Based on weight ranges with different portions for puppies vs. adults
-2. **Kibble Table**: Uses age-based calculations with weight interpolation
-
-### Age Categories
-
-- **Puppy**: Under 44 weeks (approximately 10 months)
-- **Adult**: 44 weeks and older
-
-### Calculations
-
-The app provides:
-- Daily total portions for both food types
-- Per-serving portions (assuming 3 meals per day)
-- Mixed feeding portions (50% raw food + 50% kibble)
-
-## 🎨 UI Features
-
-- **Animated Background**: Floating and rotating Poppy faces create a playful atmosphere
-- **Gradient Background**: Soft blue-to-purple gradient
-- **Glass Morphism**: Semi-transparent white background with backdrop blur
-- **Responsive Design**: Optimized for all screen sizes
-
-## 🔧 Configuration
-
-### Wrangler Configuration
-The project includes a `wrangler.jsonc` file for Cloudflare Pages deployment:
-- **name**: dogfood
-- **compatibility_date**: 2025-09-06
-- **assets directory**: ./dist
-
-### Vite Configuration
-Uses the Cloudflare plugin for seamless deployment integration.
-
-## 📁 Project Structure
-
+```bash
+bundle install
+bundle exec pod install --project-directory=macos
 ```
+
+Start Metro in one terminal:
+
+```bash
+npm start
+```
+
+Build and launch the native app in another terminal:
+
+```bash
+npm run macos
+```
+
+Create a release build without launching it:
+
+```bash
+npm run macos:build
+```
+
+You can also open `macos/DogfoodApp.xcworkspace` in Xcode after installing the pods.
+
+## Quality checks
+
+```bash
+npm run lint -- --max-warnings=0
+npm test -- --runInBand
+npm run build
+```
+
+Pull requests run these web checks and compile a Release build of the native macOS app on GitHub Actions.
+
+## Project structure
+
+```text
 dogfood/
+├── __tests__/                 # Calculator behavior tests
+├── macos/                     # Native Xcode project and Podfile
 ├── src/
-│   ├── App.jsx          # Main application component
-│   ├── main.jsx         # React app entry point
-│   ├── index.css        # Global styles
-│   └── poppy-face.png   # Animated background image
-├── dist/                # Build output directory
-├── package.json         # Dependencies and scripts
-├── vite.config.js       # Vite configuration
-├── tailwind.config.js   # Tailwind CSS configuration
-├── wrangler.jsonc       # Cloudflare deployment config
-└── README.md           # This file
+│   ├── App.jsx                # Shared React Native UI
+│   ├── DateField.jsx          # Native macOS date text field
+│   ├── DateField.web.jsx      # Browser date picker
+│   ├── calculations.js        # Shared feeding and travel calculations
+│   ├── storage.js             # Native AsyncStorage adapter
+│   └── storage.web.js         # Browser localStorage adapter
+├── index.js                   # Native entry point
+├── index.web.jsx              # Web entry point
+├── metro.config.js            # Native Metro configuration
+└── vite.config.mjs            # React Native for Web build configuration
 ```
 
-## 🧮 Feeding Tables
+## Feeding model
 
-The app uses scientifically-based feeding guidelines:
-
-### Raw Food (grams per day)
-Based on weight ranges with separate portions for puppies and adults.
-
-### Kibble (cups converted to grams)
-Age-based feeding with weight interpolation:
-- 2-4 months
-- 4-8 months  
-- 8-12 months
-- Adult (12+ months)
-
-## 💾 Data Persistence
-
-The app automatically saves and remembers:
-- Dog's weight (in pounds)
-- Dog's age (in weeks)
-
-Data is stored in the browser's localStorage and persists between sessions.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🐾 About
-
-Created with ❤️ for dog owners who want to ensure their furry friends get the right nutrition. The calculator helps take the guesswork out of portion control for both raw food and kibble diets.
-
----
-
-*Happy feeding! 🦴*
+Raw-food amounts use weight ranges with puppy and adult values. Kibble amounts use age bands and linear interpolation between table weights. One cup of kibble is represented as 112 grams, matching the original calculator.
