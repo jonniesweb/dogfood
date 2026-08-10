@@ -26,7 +26,7 @@ The shared UI and calculator logic live under `src/`. Only browser-native date f
 
 - Node.js 20.19.4 or newer
 - npm
-- For macOS builds: macOS 14 or newer, full Xcode, Ruby/Bundler, and CocoaPods
+- For macOS builds: macOS 14 or newer, Xcode 16.1 or newer, Ruby/Bundler, and CocoaPods
 
 ## Install
 
