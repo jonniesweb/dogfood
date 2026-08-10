@@ -12,13 +12,6 @@ target 'DogfoodApp-macOS' do
   platform :macos, '14.0'
   use_native_modules!
 
-  # react-native-macos does not currently expose this pod through CLI
-  # autolinking, even though AsyncStorage ships a supported macOS target.
-  pod 'AsyncStorage', :path => '../node_modules/@react-native-async-storage/async-storage'
-
-  # Flags change depending on the env values.
-  flags = get_default_flags()
-
   use_react_native!(
     :path => '../node_modules/react-native-macos',
     :fabric_enabled => ENV['RCT_NEW_ARCH_ENABLED'] == '1',
