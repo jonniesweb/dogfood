@@ -21,7 +21,7 @@ The deployed web app is available at [dogfood.jonniesweb.workers.dev](https://do
 | Web | React Native for Web + Vite | `index.web.jsx` |
 | macOS | React Native macOS + Metro | `index.js` |
 
-The shared UI and calculator logic live under `src/`. Date-field UI and storage adapters use platform-specific files.
+The shared UI and calculator logic live under `src/`. Date-field UI and storage adapters use platform-specific files. The macOS date field bridges to AppKit's native `NSDatePicker`, while the web uses the browser's native date input.
 
 ## Requirements
 
@@ -103,7 +103,6 @@ dogfood/
 │   ├── App.jsx                # Shared React Native UI
 │   ├── DateField.jsx          # Native calendar date picker
 │   ├── DateField.web.jsx      # Browser date picker
-│   ├── calendar.js            # Native calendar date utilities
 │   ├── calculations.js        # Shared feeding and travel calculations
 │   ├── storage.js             # Native AsyncStorage adapter
 │   └── storage.web.js         # Browser localStorage adapter
