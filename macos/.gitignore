@@ -1,2 +1,8 @@
 # CocoaPods
 Pods/
+
+# Xcode build and machine-local state
+build/
+.xcode.env.local
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
